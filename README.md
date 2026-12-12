@@ -1,12 +1,7 @@
 # Project Bamboo: Spoke 2 – Solana SVM Anchor Escrow
 
-This repository contains the Solana SVM escrow program (`bamboo_escrow`) for **Project Bamboo**, engineered strictly following the **Squads Protocol v4** enterprise architecture standard.
+This repository contains the Solana SVM escrow program (`bamboo_escrow`) for **Project Bamboo**,
 
-## Features
-- **Squads Protocol v4 Architecture**: Decoupled instruction handlers (`lock_order`, `settle_payout`, `claim_refund`), encapsulated account states (`OrderAccount`), centralized constants (`SEED_ORDER`, `SEED_VAULT`), and structured error codes.
-- **PDA Order Isolation**: Each order lives in its own dedicated PDA derived from `[b"order", order_id]`.
-- **Anti-Griefing Micro-Bond**: Enforces a 0.01 SOL (`10_000_000` lamports) bond deposited into the order PDA and refunded upon settlement or timelock expiry.
-- **Atomic Multi-Instruction Jupiter CPI**: Composable with Jupiter DEX swap instructions in a single atomic transaction.
 
 ## Program Structure
 ```text
